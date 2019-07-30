@@ -7,7 +7,7 @@ R engine to orchestrate and run geospatial (meta)data workflows
 
 ***
 
-If you wish to sponsor ``geoflow``, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com)
+If you wish to sponsor ``geoflow``, do not hesitate to [contact us](mailto:emmanuel.blondel1@gmail.com)
 
 ***
 
