@@ -106,4 +106,8 @@ TODO
 
 # options
 
-TODO
+The ``options`` is by definition optional. The table below defines the possible geoflow global options:
+
+Name|Definition|Default value
+----|----------|-------------
+``line_separator``|Defines the suite of characters used for splitting metadata components with a single tabular cell of an _entity_ (eg. Description field)|";n" (likely to be modified for the 1st geoflow release)
