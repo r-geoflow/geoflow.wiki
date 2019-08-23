@@ -1,5 +1,7 @@
 [geoflow](https://github.com/eblondel/geoflow) relies on the definition of workflow which is handled by a single [JSON](https://en.wikipedia.org/wiki/JSON) file, that should be customized by the data manager according to his/her needs.
 
+# Overall structure
+
 The configuration file contains several parts (some that are optional) that are defined here below.
 
 Name | Definition | Optional/Required
@@ -26,15 +28,16 @@ The skeleton of the JSON configuration file will be then as follows:
 }
 ```
 
-<a name="geoflow_config_id"/>
+# Configuration parts
 
-# id
+<a name="geoflow_config_id"/>
+## id
 
 This is a just simple string that identifies the user workflow. This string will be referenced in the logs of each workflow execution, and can be useful in case the user handles multiples flows with different configurations (e.g. one workflow per project).
 
 <a name="geoflow_config_mode"/>
 
-# mode
+## mode
 
 At its earliest stage, [geoflow](https://github.com/eblondel/geoflow) was designed to chain a set of processings handled by different scripts. This is known as _raw_ mode, where the user just wants to use geoflow to chain some tasks with a set of R scripts.
 
@@ -42,7 +45,7 @@ In order to facilitate the management of datasets within Spatial Data Infrastruc
 
 <a name="geoflow_config_metadata"/>
 
-# metadata
+## metadata
 
 The metadata part is the section of the workflow configuration where to define the sources of metadata content. Such content is split into two categories:
 * _entities_: source for the list of entities, where each _entity_ represents the metadata
@@ -99,7 +102,7 @@ JSON snippet for custom contact LDAP ``handler``:
 
 <a name="geoflow_config_software"/>
 
-# software
+## software
 
 The ``software`` part of the configuration consists in listing the pieces of software needed for the workflow. Since it is a list of software, the base JSON definition will be an array (using square brackets):
 
@@ -109,7 +112,7 @@ The ``software`` part of the configuration consists in listing the pieces of sof
 ]
 ```
 
-## List of software managed by geoflow
+### List of software managed by geoflow
 
 By default [geoflow](https://github.com/eblondel/geoflow) manages specific software to interact with. These software are essentially R interfaces to web-applications / software APIs. The list of software managed by geoflow can be retrieved in R with ``list_software()``:
 
@@ -121,7 +124,7 @@ By default [geoflow](https://github.com/eblondel/geoflow) manages specific softw
 |geoserver     |GeoServer REST API Client, powered by 'geosapi' package                   |
 |zenodo        |Zenodo client powered by 'zen4R' package                                  |
 
-## How to configure a software
+### How to configure a software
 
 To configure a piece of software, the latter should be provided with various elements:
 * an **id**: it should be a user string id to identify the software in question.
@@ -176,21 +179,21 @@ JSON snippet for declaring a ```GeoServer```for publishing purpose:
 ```
 
 
-## How to use a user's custom software
+### How to use a user's custom software
 
 TODO
 
 
 <a name="geoflow_config_actions"/>
 
-# actions
+## actions
 
 TODO
 
 
 <a name="geoflow_config_profile"/>
 
-# profile
+## profile
  
 The ``profile`` is a part where global workflow metadata can be defined. For the time-being, this is essentially a placeholder. In the future this section may be further enriched with metadata elements that can be shared globally to all _entities_ managed and _actions_ applied on them.
 
@@ -211,7 +214,7 @@ JSON snippet of _profile_:
 
 <a name="geoflow_config_options"/>
 
-# options
+## options
 
 The ``options`` is by definition optional. The table below defines the possible geoflow global options:
 
