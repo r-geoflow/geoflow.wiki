@@ -1,5 +1,3 @@
-# Workflow configuration
-
 [geoflow](https://github.com/eblondel/geoflow) relies on the definition of workflow which is handled by a single [JSON](https://en.wikipedia.org/wiki/JSON) file, that should be customized by the data manager according to his/her needs.
 
 ## Configuration parts
@@ -14,4 +12,4 @@ Name | Definition | Optional/Required
 **profile**|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
 **metadata**|Part that defines the reference entities used for executing actions in mode _entity_|Required if mode _entity_
 **software**|Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.|Optional
-**actions**|Part where the actions to use are defined. These can be source R scripts in case of mode _raw_, or entity-based actions in case of mode _entity_. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.
+**actions**|Part where the actions to use are defined. These can be source R scripts in case of mode _raw_, or entity-based actions in case of mode _entity_. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.|Required
