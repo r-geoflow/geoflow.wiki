@@ -30,7 +30,58 @@ In order to facilitate the management of datasets within Spatial Data Infrastruc
 
 # metadata
 
-TODO
+The metadata part is the section of the workflow configuration where to define the sources of metadata content. Such content is split into two categories:
+* _entities_: source for the list of entities, where each _entity_ represents the metadata
+* _contacts_: source for the directory of contacts, referenced with roles in the dataset metadata
+
+Whether is for _entities_ or _contacts_, the configuration consists in declaring the ``source`` (a file or URL) and the ``handler``, ie the source format.
+
+The sources of _entities_ and _contacts_ can be handled for different ``handlers`` (for the timebeing ``gsheet`` - for Google spreadsheets, ``csv`` or ``excel`` files). The list of ``entity`` and ``contact`` handlers can be retrieved in R with ``list_entity_handlers()`` and ``list_contact_handlers()``. For the time being, [geoflow](https://github.com/eblondel/geoflow) provides basic format handlers, but the list of handlers is expected to be extended, eg LDAP handler for contacts.
+
+JSON snippet for _entities_:
+
+```{json}
+    "entities": {
+      "handler": "gsheet",
+      "source": "https://docs.google.com/spreadsheets/d/1iG7i3CE0W9zVM3QxWfCjoYbqj1dQvKsMnER6kqwDiqM/edit?usp=sharing"
+    }
+```
+
+JSON snippet for _contacts_:
+
+```{json}
+    "contacts" : {
+      "handler": "gsheet",
+      "source": "https://docs.google.com/spreadsheets/d/144NmGsikdIRE578IN0McK9uZEUHZdBuZcGy1pJS6nAg/edit?usp=sharing"
+    }
+```
+
+JSON snippet for the metadata part (including _entities_ and _contacts_)
+
+```{json}
+  "metadata": {
+    "entities": {
+      "handler": "gsheet",
+      "source": "https://docs.google.com/spreadsheets/d/1iG7i3CE0W9zVM3QxWfCjoYbqj1dQvKsMnER6kqwDiqM/edit?usp=sharing"
+    },
+    "contacts" : {
+      "handler": "gsheet",
+      "source": "https://docs.google.com/spreadsheets/d/144NmGsikdIRE578IN0McK9uZEUHZdBuZcGy1pJS6nAg/edit?usp=sharing"
+    }
+  }
+```
+
+It is possible to use a custom ``handler`` function provided by user. For this,  the ``handler`` should be the name of the R function to be provided by an R script. The R script must be defined in a extra property named "script". In this configuration, the source property becomes optional (it could be hardcoded in the user's ``handler``).
+
+JSON snippet for custom contact ``handler``:
+
+```{r}
+    "contacts" : {
+      "handler": "my_ldap_function_to_load_contacts",
+      "source": "my_ldap_endpoint",
+      "script": "my_ldap_script.R"
+    }
+```
 
 <a name="geoflow_config_software"/>
 
