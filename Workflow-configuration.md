@@ -87,7 +87,34 @@ JSON snippet for custom contact LDAP ``handler``:
 
 # software
 
+The ``software`` part of the configuration consists in listing the pieces of software needed for the workflow. Since it is a list of software, the base JSON definition will be an array (using square brackets):
+
+```{json}
+"software": [
+     <here will be listed the pieces of software
+]
+```
+
+## List of software managed by Zenodo
+
+By default [geoflow](https://github.com/eblondel/geoflow) manages specific software to interact with. These software are essentially R interfaces to web-applications / software APIs. The list of software managed by geoflow can be retrieved in R with ``list_software()``:
+
+|software_type |definition                                                                |
+|:-------------|:-------------------------------------------------------------------------|
+|csw           |OGC Catalogue Service for the Web (CSW) client powered by 'ows4R' package |
+|wfs           |OGC Web Feature Service (WFS) client powered by 'ows4R' package           |
+|geonetwork    |GeoNetwork API Client, powered by 'geonapi' package                       |
+|geoserver     |GeoServer REST API Client, powered by 'geosapi' package                   |
+|zenodo        |Zenodo client powered by 'zen4R' package                                  |
+
+## How to configure a software
+
 TODO
+
+## How to use a user's custom software
+
+TODO
+
 
 <a name="geoflow_config_actions"/>
 
