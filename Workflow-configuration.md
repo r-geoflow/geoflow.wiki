@@ -73,9 +73,9 @@ JSON snippet for the metadata part (including _entities_ and _contacts_)
 
 It is possible to use a custom ``handler`` function provided by user. For this,  the ``handler`` should be the name of the R function to be provided by an R script. The R script must be defined in a extra property named "script". In this configuration, the source property becomes optional (it could be hardcoded in the user's ``handler``).
 
-JSON snippet for custom contact ``handler``:
+JSON snippet for custom contact LDAP ``handler``:
 
-```{r}
+```{json}
     "contacts" : {
       "handler": "my_ldap_function_to_load_contacts",
       "source": "my_ldap_endpoint",
