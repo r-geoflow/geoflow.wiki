@@ -100,7 +100,22 @@ TODO
 
 # profile
  
-TODO
+The ``profile`` is a part where global workflow metadata can be defined. For the time-being, this is essentially a placeholder. In the future this section may be further enriched with metadata elements that can be shared globally to all _entities_ managed and _actions_ applied on them.
+
+It is already possible to define one or more logo URLs to be shared in actions such as ``geometa_create_iso_19115``.
+
+JSON snippet of _profile_:
+
+```{json}
+  "profile": {
+	"project": "Test geoflow project",
+	"organization": "My organization",
+	"logos": [
+		"https://via.placeholder.com/300x150.png/09f/fff?text=geometa",
+		"https://via.placeholder.com/300x150.png/09f/fff?text=ows4R"
+	]
+  }
+```
 
 <a name="geoflow_config_options"/>
 
