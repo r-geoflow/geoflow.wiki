@@ -12,6 +12,20 @@ Name | Definition | Optional/Required
 [**profile**](#geoflow_config_profile)|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
 [**options**](#geoflow_config_options)|Global workflow options|Optional
 
+The skeleton of the JSON configuration file will be then as follows:
+
+```{json}
+{
+  "id": "my-workflow",
+  "mode": "entity",
+  "metadata": { <metadata sources defined here> },
+  "software": [ <pieces of software defined here> ],
+  "actions": [ <actions defined here>  ],
+  "profile": { <global profile (metadata) defined here> },
+  "options": { <global options defined here> },
+}
+```
+
 <a name="geoflow_config_id"/>
 
 # id
