@@ -6,11 +6,11 @@ Name | Definition | Optional/Required
 -----|------------|-------------------
 [**id**](#geoflow_config_id)|A string identifier/name for the workflow|Required
 [**mode**](#geoflow_config_mode)|A string, either 'entity' or 'raw' that defines the workflow mode. The mode _raw_ is a simple mode that allows to trigger simple scripts (known in geoflow as _actions_) in sequential way. The mode _entity_ is a mode were all the actions will be performed based on a set of entities, usually describing datasets for which we want to perform actions such as publishing, metadata handling, etc.|Required
-[**profile**](#geoflow_config_profile)|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
-[**options**](#geoflow_config_options)|Global workflow options|Optional
 [**metadata**](#geoflow_config_metadata)|Part that defines the reference entities used for executing actions in mode _entity_|Required if mode _entity_
 [**software**](#geoflow_config_software)|Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.|Optional
 [**actions**](#geoflow_config_actions)|Part where the actions to use are defined. These can be source R scripts in case of mode _raw_, or entity-based actions in case of mode _entity_. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.|Required
+[**profile**](#geoflow_config_profile)|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
+[**options**](#geoflow_config_options)|Global workflow options|Optional
 
 <a name="geoflow_config_id"/>
 
@@ -22,19 +22,9 @@ This is a just simple string that identifies the user workflow. This string will
 
 # mode
 
-TODO
+At its earliest stage, [geoflow](https://github.com/eblondel/geoflow) was designed to chain a set of processings handled by different scripts. This is known as _raw_ mode, where the user just wants to use geoflow to chain some tasks with a set of R scripts.
 
-<a name="geoflow_config_profile"/>
-
-# profile
-
-TODO
-
-<a name="geoflow_config_options"/>
-
-# options
-
-TODO
+In order to facilitate the management of datasets within Spatial Data Infrastructures (SDI), including their processing, publication and description with proper metadata, a new mode called _entity_ was introduced. The concept of _entity_ refers to the description of a dataset or subset of it for which the user wants to perform actions. In this mode, each action defined in geoflow will be executed for each entity of the list of entities that will be defined in the [**metadata**](#geoflow_config_metadata) configuration part. 
 
 <a name="geoflow_config_metadata"/>
 
@@ -51,5 +41,18 @@ TODO
 <a name="geoflow_config_actions"/>
 
 # actions
+
+TODO
+
+
+<a name="geoflow_config_profile"/>
+
+# profile
+ 
+TODO
+
+<a name="geoflow_config_options"/>
+
+# options
 
 TODO
