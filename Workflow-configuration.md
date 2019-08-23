@@ -95,7 +95,7 @@ The ``software`` part of the configuration consists in listing the pieces of sof
 ]
 ```
 
-## List of software managed by Zenodo
+## List of software managed by geoflow
 
 By default [geoflow](https://github.com/eblondel/geoflow) manages specific software to interact with. These software are essentially R interfaces to web-applications / software APIs. The list of software managed by geoflow can be retrieved in R with ``list_software()``:
 
