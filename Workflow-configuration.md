@@ -31,6 +31,7 @@ The skeleton of the JSON configuration file will be then as follows:
 # Configuration parts
 
 <a name="geoflow_config_id"/>
+
 ## id
 
 This is a just simple string that identifies the user workflow. This string will be referenced in the logs of each workflow execution, and can be useful in case the user handles multiples flows with different configurations (e.g. one workflow per project).
