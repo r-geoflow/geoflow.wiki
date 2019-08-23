@@ -91,7 +91,7 @@ The ``software`` part of the configuration consists in listing the pieces of sof
 
 ```{json}
 "software": [
-     <here will be listed the pieces of software
+     <here will be listed the pieces of software>
 ]
 ```
 
@@ -109,7 +109,11 @@ By default [geoflow](https://github.com/eblondel/geoflow) manages specific softw
 
 ## How to configure a software
 
-TODO
+To configure a piece of software, the latter should be provided with various elements:
+* an **id**: it should be a user string id to identify the software in question.
+* a **type**: string, either "input" (software to use as _source_, to fetch data) or "output" (software to use as _target_, to publish/manage data)
+* a **software_type**: a string identifying the software types as managed by geoflow (see above table). For example, to declare a GeoServer software, the ``software_type`` "geoserver" will be used.
+* a set of ``parameters``: that depend on the type of software configured. For the software managed by geoflow, it is possible to interrogate geoflow to know which parameters are needed given a ``software_type`` by doing in R ``list_software_parameters(<software_type>)`` (e.g. for GeoServer type in R ``list_software_parameters("geoserver")``
 
 ## How to use a user's custom software
 
