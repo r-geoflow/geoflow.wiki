@@ -113,7 +113,54 @@ To configure a piece of software, the latter should be provided with various ele
 * an **id**: it should be a user string id to identify the software in question.
 * a **type**: string, either "input" (software to use as _source_, to fetch data) or "output" (software to use as _target_, to publish/manage data)
 * a **software_type**: a string identifying the software types as managed by geoflow (see above table). For example, to declare a GeoServer software, the ``software_type`` "geoserver" will be used.
-* a set of ``parameters``: that depend on the type of software configured. For the software managed by geoflow, it is possible to interrogate geoflow to know which parameters are needed given a ``software_type`` by doing in R ``list_software_parameters(<software_type>)`` (e.g. for GeoServer type in R ``list_software_parameters("geoserver")``
+* a set of **parameters**: that depend on the type of software configured. For the software managed by geoflow, it is possible to interrogate geoflow to know which parameters are needed given a ``software_type`` by doing in R ``list_software_parameters(<software_type>)`` (e.g. for GeoServer type in R ``list_software_parameters("geoserver")``
+* a set of **properties**: that depend on the type of software configured. Those are extra configuration elements to use with the software considered. For the software managed by geoflow, it is possible to interrogate geoflow to know which properties can be used fiven a ``software_type`` by doint in R ``list_software_properties(<software_type>)`` (e.g. for Geoserver type in R ``list_software_properties("geoserver")``)
+
+Let's look at a ``geoserver`` software declaration:
+
+```{r}
+list_software_parameters("geoserver")
+```
+These are the ``parameters`` that need to be declared in order to interact with the Geoserver software:
+
+|name   |definition                                                    |
+|:------|:-------------------------------------------------------------|
+|url    |GeoServer application URL                                     |
+|user   |Username for GeoServer authentication                         |
+|pwd    |Password for GeoServer authentication                         |
+|logger |Level for 'geosapi' logger messages (NULL, 'INFO' or 'DEBUG') |
+
+```{r}
+list_software_properties("geoserver")
+```
+
+These are the ```properties```that need to be declared in order to configure the publication with Geoserver:
+
+|name      |definition               |
+|:---------|:------------------------|
+|workspace |GeoServer workspace name |
+|datastore |GeoServer datastore name |
+
+JSON snippet for declaring a ```GeoServer```for publishing purpose:
+
+```{json}
+       {
+		"id": "my-geoserver",
+		"type": "output",
+		"software_type": "geoserver",
+		"parameters": {
+			"url": "http://localhost:800/geoserver",
+			"user": "admin",
+			"pwd": "geoserver",
+			"logger": "DEBUG"
+		},
+		"properties" : {
+			"workspace": "my_geoserver_workspace",
+			"datastore": "my_geoserver_datastore"
+		}
+	}
+```
+
 
 ## How to use a user's custom software
 
