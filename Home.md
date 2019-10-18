@@ -17,7 +17,8 @@ If you wish to sponsor ``geoflow``, do not hesitate to [contact us](mailto:emman
 [**2. Package status**](#package_status)<br/>
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
-&nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
+&nbsp;&nbsp;&nbsp;[4.1 How to install geoflow](#install_guide)<br/>
+&nbsp;&nbsp;&nbsp;[4.1 How to use geoflow](#geoflow_execute)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -54,7 +55,7 @@ If you use ``geoflow``, w would be very grateful if you can add a citation in yo
 
 <a name="install_guide"/>
 
-#### 4.1 How to install geoflow in R
+#### 4.1 How to install geoflow
 
 For now, the package can be installed from Github
 ```R
@@ -66,6 +67,21 @@ Once the devtools package loaded, you can use the install_github to install ``ge
 require("remotes")
 install_github("eblondel/geoflow")
 ```
+
+<a name="geoflow_execute"/>
+
+#### 4.1 How to use geoflow in R
+
+In R, using ``geoflow`` consists essentially in running the function ``executeWorkflow", which takes a single parameter: the name of a configuration file in JSON format:
+
+```
+executeWorkflow("config.json")
+```
+
+The workflow that is going to be executed is entirely described in a configuration file. The main preparatory work of the data manager will then to prepare the configuration file, depending on the tasks to perform.
+
+> Note: It is planned to offer a shiny app interface, through geoflow, that will allow configure the workflow in a user-friendly manner (The shiny app will then take care of creating the appropriate JSON configuration file in a transparent way)
+
 
 <a name="package_issues"/>
 
