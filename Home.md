@@ -19,6 +19,9 @@ If you wish to sponsor ``geoflow``, do not hesitate to [contact us](mailto:emman
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 How to install geoflow](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 How to use geoflow](#geoflow_execute)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 How to create a geoflow configuration file](#geoflow_config)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create manually a configuration file](#geoflow_config_manual)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Use the configuration Shiny User Interface](#geoflow_config_shiny)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -81,6 +84,26 @@ executeWorkflow("config.json")
 The workflow that is going to be executed is entirely described in a configuration file. The main preparatory work of the data manager will then to prepare the configuration file, depending on the tasks to perform.
 
 > Note: It is planned to offer a shiny app interface, through geoflow, that will allow configure the workflow in a user-friendly manner (The shiny app will then take care of creating the appropriate JSON configuration file in a transparent way)
+
+<a name="geoflow_config"/>
+
+#### 4.3 How to create a geoflow configuration file
+
+To create a geoflow configuration file, first let's describe how the configuration file is structured.
+
+TODO
+
+<a name="geoflow_config_manual"/>
+
+##### 4.3.1 Create manually a configuration file
+
+TODO
+
+<a name="geoflow_config_shiny"/>
+
+##### 4.3.2 Use the geoflow configuration Shiny User Interface
+
+NOT YET AVAILABLE
 
 
 <a name="package_issues"/>
