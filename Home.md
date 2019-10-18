@@ -6,10 +6,14 @@ R engine to orchestrate and run geospatial (meta)data workflows
 
 
 ***
+If you wish to sponsor ``zen4R``, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com)
 
-If you wish to sponsor ``geoflow``, do not hesitate to [contact us](mailto:emmanuel.blondel1@gmail.com)
+Many thanks to the following organizations that have provided fundings for strenghtening the ``zen4R`` package:
+
+<a href="https://en.ird.fr/"><img src="https://eblondel.github.io/assets/partners/ird.png" height="60"/></a>
 
 ***
+
 
 **Table of contents**
 
