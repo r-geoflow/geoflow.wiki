@@ -18,7 +18,7 @@ If you wish to sponsor ``geoflow``, do not hesitate to [contact us](mailto:emman
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 How to install geoflow](#install_guide)<br/>
-&nbsp;&nbsp;&nbsp;[4.1 How to use geoflow](#geoflow_execute)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 How to use geoflow](#geoflow_execute)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -70,7 +70,7 @@ install_github("eblondel/geoflow")
 
 <a name="geoflow_execute"/>
 
-#### 4.1 How to use geoflow in R
+#### 4.2 How to use geoflow in R
 
 In R, using ``geoflow`` consists essentially in running the function ``executeWorkflow", which takes a single parameter: the name of a configuration file in JSON format:
 
