@@ -63,7 +63,7 @@ install.packages("devtools")
 Once the devtools package loaded, you can use the install_github to install ``geoflow``. By default, package will be installed from ``master`` which is the current version in development (likely to be unstable). 
 
 ```R
-require("devtools")
+require("remotes")
 install_github("eblondel/geoflow")
 ```
 
