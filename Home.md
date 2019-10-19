@@ -95,7 +95,33 @@ The workflow that is going to be executed is entirely described in a configurati
 
 To create a geoflow configuration file, first let's describe how the configuration file is structured.
 
-TODO
+A geoflow configuration contains several parts (some that are optional) that are defined here below.
+
+Name | Definition | Optional/Required
+-----|------------|-------------------
+[**id**](#geoflow_config_id)|A string identifier/name for the workflow|Required
+[**mode**](#geoflow_config_mode)|A string, either 'raw' or 'entity' that defines the workflow mode. 
+* _raw_ mode: simple mode that allows to trigger basic tasks with R (known in geoflow as _actions_) in sequential way. This mode can be used by users that just want to chain R scripts. 
+* _entity_ mode: mode were all the _actions_ will be performed based on a set of entities. In geoflow, an ``entity`` includes both metadata and data elements. In most of cases, an _entity_ will describe a dataset for which we want to perform actions such as metadata handling/publishing in a web metadata catalogue, spatialdata upload in Geoserver, etc etc. With this mode, ``geoflow`` will take each _entity_ for which a set of _actions_ will be executed.|Required
+[**metadata**](#geoflow_config_metadata)|Part where the _entity_ set is defined, to be used for executing actions in mode _entity_.|Required with _entity_ mode
+[**software**](#geoflow_config_software)|Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.|Optional
+[**actions**](#geoflow_config_actions)|Part where the _actions_ to use are defined. These can be source R scripts in case of the _raw_ mode, or entity-based actions in case of mode _entity_. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.|Required
+[**profile**](#geoflow_config_profile)|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
+[**options**](#geoflow_config_options)|Global workflow options|Optional
+
+The skeleton of the JSON configuration file will be then as follows:
+
+```{json}
+{
+  "id": "my-workflow",
+  "mode": "entity",
+  "metadata": { <metadata sources defined here> },
+  "software": [ <pieces of software defined here> ],
+  "actions": [ <actions defined here>  ],
+  "profile": { <global profile (metadata) defined here> },
+  "options": { <global options defined here> },
+}
+```
 
 <a name="geoflow_config_manual"/>
 
