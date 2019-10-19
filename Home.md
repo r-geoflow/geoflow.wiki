@@ -23,9 +23,11 @@ Many thanks to the following organizations that have provided fundings for stren
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 How to install geoflow](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 How to use geoflow](#geoflow_execute)<br/>
-&nbsp;&nbsp;&nbsp;[4.3 How to create a geoflow configuration file](#geoflow_config)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Create manually a configuration file](#geoflow_config_manual)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.2 Use the configuration Shiny User Interface](#geoflow_config_shiny)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Description of a geoflow configuration](#geoflow_config)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.3.1 Overall structure](#geoflow_config_structure)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 How to create a geoflow configuration file](#geoflow_config_create)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.1 Create manually a configuration file](#geoflow_config_manual)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.4.2 Use the configuration Shiny User Interface](#geoflow_config_shiny)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -91,9 +93,13 @@ The workflow that is going to be executed is entirely described in a configurati
 
 <a name="geoflow_config"/>
 
-#### 4.3 How to create a geoflow configuration file
+#### 4.3 Description of a geoflow configuration
 
-To create a geoflow configuration file, first let's describe how the configuration file is structured.
+Before creating a configuration file first let's describe how the ``geoflow`` is structured and what are the key concepts.
+
+<a name="geoflow_config_structure"/>
+
+##### 4.3.1 Overall structure
 
 A geoflow configuration contains several parts (some that are optional) that are defined here below.
 
@@ -107,7 +113,15 @@ Name | Definition | Optional/Required
 [**profile**](#geoflow_config_profile)|Global metadata workflow. Information that is common to all entities in case of mode _entity_, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.|Optional
 [**options**](#geoflow_config_options)|Global workflow options|Optional
 
-The skeleton of the JSON configuration file will be then as follows:
+<a name="geoflow_config_create"/>
+
+#### 4.4 How to create a geoflow configuration file
+
+<a name="geoflow_config_manual"/>
+
+##### 4.4.1 Create manually a configuration file
+
+If we take the different blocks that define the structure of a geoflow configuration (as introduced in section 4.3), the skeleton of the JSON configuration file will be then as follows:
 
 ```{json}
 {
@@ -121,15 +135,11 @@ The skeleton of the JSON configuration file will be then as follows:
 }
 ```
 
-<a name="geoflow_config_manual"/>
-
-##### 4.3.1 Create manually a configuration file
-
 TODO
 
 <a name="geoflow_config_shiny"/>
 
-##### 4.3.2 Use the geoflow configuration Shiny User Interface
+##### 4.4.2 Use the geoflow configuration Shiny User Interface
 
 NOT YET AVAILABLE
 
