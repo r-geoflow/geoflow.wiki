@@ -22,22 +22,22 @@ for strenghtening the `geoflow` package:
 
 [**1. Overview**](#package_overview)<br/> [**2. Package
 status**](#package_status)<br/> [**3. Credits**](#package_credits)<br/>
-[**4. User guide**](#user_guide)<br/>    [4.1 How to install
-geoflow](#install_guide)<br/>    [4.2 How to use
-geoflow](#geoflow_execute)<br/>    [4.3 Description of a geoflow
-configuration](#geoflow_config)<br/>       [4.3.1 Overall
-structure](#geoflow_config_structure)<br/>       [4.3.2 Configuration
-components – `id`](#geoflow_config_id)<br/>       [4.3.3 Configuration
-components – `mode`](#geoflow_config_mode)<br/>       [4.3.4
+[**4. User guide**](#user_guide)<br/>    [4.1 How to install
+geoflow](#install_guide)<br/>    [4.2 How to use
+geoflow](#geoflow_execute)<br/>    [4.3 Description of a geoflow
+configuration](#geoflow_config)<br/>       [4.3.1 Overall
+structure](#geoflow_config_structure)<br/>       [4.3.2 Configuration
+components – `id`](#geoflow_config_id)<br/>       [4.3.3 Configuration
+components – `mode`](#geoflow_config_mode)<br/>       [4.3.4
 Configuration components – `metadata`](#geoflow_config_metadata)<br/>
-      [4.3.5 Configuration components –
-`software`](#geoflow_config_software)<br/>       [4.3.6 Configuration
-components – `actions`](#geoflow_config_actions)<br/>       [4.3.7
+      [4.3.5 Configuration components –
+`software`](#geoflow_config_software)<br/>       [4.3.6 Configuration
+components – `actions`](#geoflow_config_actions)<br/>       [4.3.7
 Configuration components – `profile`](#geoflow_config_profile)<br/>
-      [4.3.8 Configuration components –
-`options`](#geoflow_config_options)<br/>    [4.4 How to create a geoflow
-configuration file](#geoflow_config_create)<br/>       [4.4.1 Create
-manually a configuration file](#geoflow_config_manual)<br/>       [4.4.2
+      [4.3.8 Configuration components –
+`options`](#geoflow_config_options)<br/>    [4.4 How to create a geoflow
+configuration file](#geoflow_config_create)<br/>       [4.4.1 Create
+manually a configuration file](#geoflow_config_manual)<br/>       [4.4.2
 Use the configuration Shiny User Interface](#geoflow_config_shiny)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
@@ -99,7 +99,7 @@ which is the current version in development (likely to be unstable).
 
 ``` r
 require("remotes")
-install_github("eblondel/geoflow")
+install_github("eblondel/geoflow", dependencies = c("Depends", "Imports"))
 ```
 
 <a name="geoflow_execute"/>
@@ -153,9 +153,9 @@ that are defined here below.
 | [**id**](#geoflow_config_id)             | A string identifier/name for the workflow                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Required                    |
 | [**mode**](#geoflow_config_mode)         | A string, either ‘raw’ or ‘entity’ that defines the workflow mode: <br>\* *raw* mode: simple mode that allows to trigger basic tasks with R (known in geoflow as *actions*) in sequential way. This mode can be used by users that just want to chain R scripts. <br>\* *entity* mode: mode were all the *actions* will be performed based on a set of entities. In geoflow, an `entity` includes both metadata and data elements. In most of cases, an *entity* will describe a dataset for which we want to perform actions such as metadata handling/publishing in a web metadata catalogue, spatialdata upload in Geoserver, etc etc. With this mode, `geoflow` will take each *entity* for which a set of *actions* will be executed. | Required                    |
 | [**metadata**](#geoflow_config_metadata) | Part where the *entity* set is defined, to be used for executing actions in mode *entity*.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Required with *entity* mode |
-| [**software**](#geoflow_config_software) | Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Optional                    |
+| [**software**](#geoflow_config_software) | Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Optional                    |
 | [**actions**](#geoflow_config_actions)   | Part where the *actions* to use are defined. These can be source R scripts in case of the *raw* mode, or entity-based actions in case of mode *entity*. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Required                    |
-| [**profile**](#geoflow_config_profile)   | Global metadata workflow. Information that is common to all entities in case of mode *entity*, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Optional                    |
+| [**profile**](#geoflow_config_profile)   | Global metadata workflow. Information that is common to all entities in case of mode *entity*, and that can be exploited in some of the actions. e.g. add a project logo for all dataset descriptions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Optional                    |
 | [**options**](#geoflow_config_options)   | Global workflow options                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Optional                    |
 
 ###### JSON
@@ -183,7 +183,7 @@ configuration file will look like this:
 This is a just simple string that identifies the user workflow. This
 string will be referenced in the logs of each workflow execution, and
 can be useful in case the user handles multiples flows with different
-configurations (e.g. one workflow per project).
+configurations (e.g. one workflow per project).
 
 <a name="geoflow_config_mode"/>
 
@@ -350,13 +350,13 @@ used. \* a set of **parameters**: that depend on the type of software
 configured. For the software managed by geoflow, it is possible to
 interrogate geoflow to know which parameters are needed given a
 `software_type` by doing in R
-`list_software_parameters(<software_type>)` (e.g. for GeoServer type in
+`list_software_parameters(<software_type>)` (e.g. for GeoServer type in
 R `list_software_parameters("geoserver")` \* a set of **properties**:
 that depend on the type of software configured. Those are extra
 configuration elements to use with the software considered. For the
 software managed by geoflow, it is possible to interrogate geoflow to
 know which properties can be used fiven a `software_type` by doint in R
-`list_software_properties(<software_type>)` (e.g. for Geoserver type in
+`list_software_properties(<software_type>)` (e.g. for Geoserver type in
 R `list_software_properties("geoserver")`)
 
 Let’s look at “geoserver” `parameters` that need to be declared in order
