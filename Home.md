@@ -93,7 +93,7 @@ For now, the package can be installed from Github
 install.packages("remotes")
 ```
 
-Once the `remotes` package loaded, you can use the install\_github to
+Once the `remotes` package loaded, you can use the ``install_github`` to
 install `geoflow`. By default, package will be installed from `master`
 which is the current version in development (likely to be unstable).
 
@@ -151,7 +151,9 @@ that are defined here below.
 | Name                                     | Definition                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Optional/Required           |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
 | [**id**](#geoflow_config_id)             | A string identifier/name for the workflow                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Required                    |
-| [**mode**](#geoflow_config_mode)         | A string, either ‘raw’ or ‘entity’ that defines the workflow mode: <br>\* *raw* mode: simple mode that allows to trigger basic tasks with R (known in geoflow as *actions*) in sequential way. This mode can be used by users that just want to chain R scripts. <br>\* *entity* mode: mode were all the *actions* will be performed based on a set of entities. In geoflow, an `entity` includes both metadata and data elements. In most of cases, an *entity* will describe a dataset for which we want to perform actions such as metadata handling/publishing in a web metadata catalogue, spatialdata upload in Geoserver, etc etc. With this mode, `geoflow` will take each *entity* for which a set of *actions* will be executed. | Required                    |
+| [**mode**](#geoflow_config_mode)         | A string, either ‘raw’ or ‘entity’ that defines the workflow mode: <br>
+* *raw* mode: simple mode that allows to trigger basic tasks with R (known in geoflow as *actions*) in sequential way. This mode can be used by users that just want to chain R scripts. <br>
+* *entity* mode: mode were all the *actions* will be performed based on a set of entities. In geoflow, an `entity` includes both metadata and data elements. In most of cases, an *entity* will describe a dataset for which we want to perform actions such as metadata handling/publishing in a web metadata catalogue, spatialdata upload in Geoserver, etc etc. With this mode, `geoflow` will take each *entity* for which a set of *actions* will be executed. | Required                    |
 | [**metadata**](#geoflow_config_metadata) | Part where the *entity* set is defined, to be used for executing actions in mode *entity*.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Required with *entity* mode |
 | [**software**](#geoflow_config_software) | Part where the software to interact with will be defined. It can be a software from where the user wants to get data, or a software where to publish data using [geoflow](https://github.com/eblondel/geoflow) e.g. a GeoNetwork metadata catalogue, a GeoServer, etc.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Optional                    |
 | [**actions**](#geoflow_config_actions)   | Part where the *actions* to use are defined. These can be source R scripts in case of the *raw* mode, or entity-based actions in case of mode *entity*. An action put in the list can be enabled/disabled and parameterized with a set of options that is specific to each action.                                                                                                                                                                                                                                                                                                                                                                                                                                                         | Required                    |
@@ -211,8 +213,10 @@ entity of the list of entities that will be defined in the
 
 The metadata part is the section of the workflow configuration where to
 define the sources of metadata content. Such content is split into two
-categories: \* *entities*: source for the list of entities, where each
-*entity* represents the metadata \* *contacts*: source for the directory
+categories: 
+* *entities*: source for the list of entities, where each
+*entity* represents the metadata 
+* *contacts*: source for the directory
 of contacts, referenced with roles in the dataset metadata
 
 Whether is for *entities* or *contacts*, the configuration consists in
@@ -325,7 +329,7 @@ specific `software` to interact with. These software are essentially R
 list of \``software` managed by geoflow can be retrieved in R with
 `list_software()`. The list of software managed by `geoflow` are:
 
-| software\_type | definition                                                                |
+| software_type | definition                                                                |
 | :------------- | :------------------------------------------------------------------------ |
 | dbi            | Data Base Interface powered by ‘DBI’ package                              |
 | csw            | OGC Catalogue Service for the Web (CSW) client powered by ‘ows4R’ package |
@@ -339,19 +343,24 @@ List of software supported by geoflow
   - **How to configure a software**
 
 To configure a piece of software, the latter should be provided with
-various elements: \* an **id**: it should be a user string id to
-identify the software in question. \* a **type**: string, either *input*
+various elements: 
+* an **id**: it should be a user string id to
+identify the software in question. 
+* a **type**: string, either *input*
 (software to use as *source*, to fetch data, eg. a database) or “output”
 (software to use as *target*, to publish/manage data, eg a metadata
-catalogue) \* a **software\_type**: a string identifying the software
+catalogue) 
+* a **software_type**: a string identifying the software
 types as managed by geoflow (see above table). For example, to declare a
 GeoServer software, the `software_type` with `id` “geoserver” will be
-used. \* a set of **parameters**: that depend on the type of software
+used. 
+* a set of **parameters**: that depend on the type of software
 configured. For the software managed by geoflow, it is possible to
 interrogate geoflow to know which parameters are needed given a
 `software_type` by doing in R
 `list_software_parameters(<software_type>)` (e.g. for GeoServer type in
-R `list_software_parameters("geoserver")` \* a set of **properties**:
+R `list_software_parameters("geoserver")` 
+* a set of **properties**:
 that depend on the type of software configured. Those are extra
 configuration elements to use with the software considered. For the
 software managed by geoflow, it is possible to interrogate geoflow to
@@ -523,14 +532,11 @@ List of actions supported by geoflow
 
   - **How to configure an action**
 
-To configure an `action`, various elements should be provided: \* an
-**id**: it should be the identifier of the `action` in question \*
-**run**: set to **true** means the action has to be run. The action can
-then be deactivated setting it to **false** \* **options**: a set of
-options that are specific to each `action`. For a given action, these
-options can be retrieved in R with the function
-`list_action_options("<id of the action>")`. For each option, the name,
-description and default value are given.
+To configure an `action`, various elements should be provided:
+* an **id**: it should be the identifier of the `action` in question
+* **run**: set to **true** means the action has to be run. The action can
+then be deactivated setting it to **false** 
+* **options**: a set of options that are specific to each `action`. For a given action, these options can be retrieved in R with the function `list_action_options("<id of the action>")`. For each option, the name, description and default value are given.
 
 Let’s look at “geometa-create-iso-19115” `action` options available:
 
@@ -624,7 +630,7 @@ possible geoflow global options:
 
 | Name             | Definition                                                                                                                               | Default value                                               |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `line_separator` | Defines the suite of characters used for splitting metadata components with a single tabular cell of an *entity* (eg. Description field) | \*\*;\* (likely to be modified for the 1st geoflow release) |
+| `line_separator` | Defines the suite of characters used for splitting metadata components with a single tabular cell of an *entity* (eg. Description field) | _ (likely to be modified for the 1st geoflow release) |
 
 <a name="geoflow_config_create"/>
 
